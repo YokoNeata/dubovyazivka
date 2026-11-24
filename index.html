@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Стежками дубів та в'язів — Туристичний маршрут Дубов'язівською громадою</title>
+    <meta name="description" content="Одноденний туристичний маршрут Дубов’язівською громадою на Сумщині: 10 локацій, козацька історія, мистецтво, природа та гастрономія. Авто або вело.">
+    <meta name="theme-color" content="#1F3B2C">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Стежками дубів та в’язів — Дубов’язівська громада">
+    <meta property="og:description" content="Інтерактивна карта маршруту, фотогалерея, конструктор туру та заявка на екскурсію.">
+    <meta property="og:locale" content="uk_UA">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B3%3C/text%3E%3C/svg%3E">
+    <!-- Підключення Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <!-- Підключення Google Fonts (Montserrat та Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Підключення іконок Lucide -->
+    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        forest: {
+                            900: '#162A1E',
+                            800: '#1F3B2C',
+                            700: '#2A4E3B',
+                            100: '#E6EFEA',
+                            50:  '#F3F8F5',
+                        },
+                        amberOak: {
+                            500: '#C87D32',
+                            600: '#A86320',
+                            100: '#F9EFE4',
+                        },
+                        cream: '#FAF8F5',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="antialiased selection:bg-amberOak-500 selection:text-white">
+    <a href="#route" class="skip-link">Перейти до маршруту</a>
+
+    <!-- Навігація -->
+    <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-stone-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-xl bg-forest-800 text-amberOak-100 flex items-center justify-center shadow-sm group-hover:bg-amberOak-500 transition-colors">
+                    <i data-lucide="trees" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <span class="font-heading font-bold text-forest-900 text-sm sm:text-base block leading-none">Дубов’язівська ТГ</span>
+                    <span class="text-[11px] text-stone-500 font-medium">Конотопський район • Сумщина</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-stone-600">
+                <a href="#route" class="nav-link hover:text-forest-800 transition-colors">Маршрут</a>
+                <a href="#gallery" class="nav-link hover:text-forest-800 transition-colors">Галерея</a>
+                <a href="#gastro" class="nav-link hover:text-forest-800 transition-colors">Гастрономія</a>
+                <a href="#planner" class="nav-link hover:text-forest-800 transition-colors">Конструктор туру</a>
+            </nav>
+
+            <button type="button" id="menu-btn" onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mobile-menu" aria-label="Відкрити меню" class="md:hidden ml-auto mr-2 p-2 rounded-xl border border-stone-200 text-forest-800 hover:bg-stone-100 transition-colors">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+            <a href="#booking" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-forest-800 hover:bg-forest-700 text-white text-xs sm:text-sm font-semibold transition-all shadow-sm">
+                <span>Записатись</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+        </div>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-stone-200/80 bg-cream">
+            <nav class="max-w-6xl mx-auto px-4 py-2 flex flex-col text-sm font-medium text-stone-700">
+                <a href="#route" onclick="toggleMobileMenu(false)" class="py-3 border-b border-stone-200/70">Маршрут</a>
+                <a href="#gallery" onclick="toggleMobileMenu(false)" class="py-3 border-b border-stone-200/70">Галерея</a>
+                <a href="#gastro" onclick="toggleMobileMenu(false)" class="py-3 border-b border-stone-200/70">Гастрономія</a>
+                <a href="#planner" onclick="toggleMobileMenu(false)" class="py-3">Конструктор туру</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 1. HERO SECTION -->
+    <section class="relative overflow-hidden bg-forest-900 text-white pt-14 pb-20 sm:pt-20 sm:pb-28">
+        <div class="absolute inset-0 opacity-15 pointer-events-none">
+            <svg class="w-full h-full" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="680" cy="120" r="240" stroke="#C87D32" stroke-width="2" stroke-dasharray="10 10"/>
+                <circle cx="120" cy="480" r="180" stroke="#E6EFEA" stroke-width="1.5"/>
+                <path class="hero-route" d="M-50 300 Q 200 150, 450 320 T 900 260" stroke="#C87D32" stroke-width="2" fill="none"/>
+            </svg>
+        </div>
+
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-forest-800/90 border border-forest-700 text-amberOak-100 text-xs sm:text-sm font-medium mb-6">
+                    <span class="w-2 h-2 rounded-full bg-amberOak-500"></span>
+                    <span>Чорновий концепт • Відкривай рідний край</span>
+                </div>
+
+                <h1 class="font-heading font-extrabold text-3xl sm:text-5xl lg:text-[54px] leading-[1.15] tracking-tight mb-5">
+                    Стежками дубів та в’язів: <span class="text-amberOak-500">від давнини до сьогодення</span>
+                </h1>
+
+                <p class="text-forest-100/90 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl">
+                    Туристичний маршрут Дубов’язівською селищною громадою. Подорож крізь козацькі витоки XVII століття, старовинні залізничні ярмарки, мистецьку спадщину та мальовничі береги річки Єзуч.
+                </p>
+
+                <!-- Ключові показники -->
+                <div class="grid grid-cols-3 gap-3 sm:gap-5 max-w-lg mb-9">
+                    <div class="bg-forest-800/80 border border-forest-700/80 rounded-2xl p-3.5 sm:p-4">
+                        <div class="flex items-center gap-2 text-amberOak-500 mb-1">
+                            <i data-lucide="map-pin" class="w-4 h-4"></i>
+                            <span class="font-heading font-bold text-lg sm:text-xl text-white">10 локацій</span>
+                        </div>
+                        <p class="text-xs text-forest-100/75">Дубов’язівка • В’язове • та ін.</p>
+                    </div>
+                    <div class="bg-forest-800/80 border border-forest-700/80 rounded-2xl p-3.5 sm:p-4">
+                        <div class="flex items-center gap-2 text-amberOak-500 mb-1">
+                            <i data-lucide="clock" class="w-4 h-4"></i>
+                            <span class="font-heading font-bold text-lg sm:text-xl text-white">1 день</span>
+                        </div>
+                        <p class="text-xs text-forest-100/75">~5–7 годин у дорозі</p>
+                    </div>
+                    <div class="bg-forest-800/80 border border-forest-700/80 rounded-2xl p-3.5 sm:p-4">
+                        <div class="flex items-center gap-2 text-amberOak-500 mb-1">
+                            <i data-lucide="bike" class="w-4 h-4"></i>
+                            <span class="font-heading font-bold text-lg sm:text-xl text-white">Авто / Вело</span>
+                        </div>
+                        <p class="text-xs text-forest-100/75">Комбінований формат</p>
+                    </div>
+                </div>
+
+                <!-- Кнопки дій -->
+                <div class="flex flex-wrap items-center gap-4">
+                    <a href="#route" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-amberOak-500 hover:bg-amberOak-600 text-white font-heading font-bold text-sm sm:text-base shadow-lg shadow-amberOak-500/25 transition-all">
+                        <span>Дослідити маршрут</span>
+                        <i data-lucide="compass" class="w-5 h-5"></i>
+                    </a>
+                    <button type="button" onclick="openLocationMenu(4)" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-forest-800 hover:bg-forest-700 border border-amberOak-500/40 text-amberOak-100 font-semibold text-sm sm:text-base transition-all">
+                        <span>🎨 Зупинка №4: с. В’язове</span>
+                    </button>
+                </div>
+
+                <!-- Нитка маршруту (клік по кожному селу відкриває галерею та опис) -->
+                <div class="mt-8 pt-6 border-t border-forest-800/80 flex flex-wrap items-center gap-2 text-xs sm:text-sm text-forest-100/80">
+                    <span class="font-semibold text-amberOak-500 mr-1">Нитка маршруту:</span>
+                    <button type="button" onclick="openLocationMenu(1)" class="hover:text-white underline decoration-forest-700 underline-offset-4 transition-colors">1. Дубов’язівка</button>
+                    <span class="text-forest-700">→</span>
+                    <button type="button" onclick="openLocationMenu(2)" class="hover:text-white underline decoration-forest-700 underline-offset-4 transition-colors">2. Сім’янівка</button>
+                    <span class="text-forest-700">→</span>
+                    <button type="button" onclick="openLocationMenu(3)" class="hover:text-white underline decoration-forest-700 underline-offset-4 transition-colors">3. Грузьке</button>
+                    <span class="text-forest-700">→</span>
+                    <button type="button" onclick="openLocationMenu(4)" class="px-2 py-0.5 rounded-md bg-amberOak-500/20 border border-amberOak-500/40 text-amberOak-100 font-semibold hover:bg-amberOak-500/30 transition-colors">4. В’язове</button>
+                    <span class="text-forest-700">→</span>
+                    <button type="button" onclick="openLocationMenu(5)" class="hover:text-white underline decoration-forest-700 underline-offset-4 transition-colors">5. Красне</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. INTERACTIVE ROUTE EXPLORER -->
+    <section id="route" class="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-amberOak-600 block mb-2">Інтерактивна мапа маршруту</span>
+                <h2 class="font-heading font-extrabold text-2xl sm:text-4xl text-forest-900">Зупинки та фотогалерея локацій</h2>
+            </div>
+
+            <!-- Фільтри -->
+            <div class="flex flex-wrap gap-2" id="filter-container">
+                <button data-filter="all" class="filter-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-forest-800 text-white transition-all">
+                    Усі локації (10)
+                </button>
+                <button data-filter="history" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-stone-700 border border-stone-200 hover:border-forest-700 transition-all">
+                    🏛 Історія та козацтво
+                </button>
+                <button data-filter="art" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-stone-700 border border-stone-200 hover:border-forest-700 transition-all">
+                    🎨 Мистецтво
+                </button>
+                <button data-filter="nature" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-stone-700 border border-stone-200 hover:border-forest-700 transition-all">
+                    🌿 Природа та відпочинок
+                </button>
+                <button data-filter="velo" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-stone-700 border border-stone-200 hover:border-forest-700 transition-all">
+                    🚲 Зручно на вело
+                </button>
+            </div>
+        </div>
+
+        <!-- Основна сітка: Ліворуч Схема-карта + Список, Праворуч Детальна картка -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Ліва колонка: Схематична інтерактивна карта громади -->
+            <div class="lg:col-span-6 space-y-6">
+                <div class="bg-white rounded-3xl p-4 sm:p-6 border border-stone-200/90 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-semibold text-stone-500 flex items-center gap-1.5">
+                            <i data-lucide="mouse-pointer-click" class="w-4 h-4 text-amberOak-500"></i>
+                            Натисніть на точку, щоб відкрити фото та опис
+                        </span>
+                        <span class="text-[11px] px-2.5 py-1 rounded-lg bg-forest-50 text-forest-800 font-medium">
+                            ~38 км основний маршрут
+                        </span>
+                    </div>
+
+                    <!-- SVG Інтерактивна Схема Маршруту -->
+                    <div class="relative w-full aspect-[4/3] bg-forest-50 rounded-2xl overflow-hidden border border-forest-100">
+                        <svg viewBox="0 0 500 375" class="w-full h-full select-none" id="route-svg">
+                            <!-- Рельєф та річка Єзуч -->
+                            <path d="M 30 330 Q 160 290, 270 250 T 480 180" stroke="#93C5FD" stroke-width="12" stroke-linecap="round" fill="none" opacity="0.55"/>
+                            <text x="345" y="218" fill="#2563EB" font-size="11" font-weight="600" opacity="0.8" transform="rotate(-18 345 218)">р. Єзуч</text>
+
+                            <!-- Декоративні ліси (дуби та в'язи) -->
+                            <g fill="#2A4E3B" opacity="0.14">
+                                <circle cx="95" cy="95" r="32"/>
+                                <circle cx="122" cy="82" r="24"/>
+                                <circle cx="405" cy="295" r="38"/>
+                                <circle cx="375" cy="310" r="25"/>
+                                <circle cx="245" cy="70" r="28"/>
+                            </g>
+
+                            <!-- Траса Конотоп - Суми (пунктир) -->
+                            <path d="M 15 160 L 485 135" stroke="#9CA3AF" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
+                            <text x="370" y="128" fill="#6B7280" font-size="10" font-weight="500">Траса Конотоп — Суми</text>
+
+                            <!-- Лінія туристичного маршруту між 5 локаціями -->
+                            <path d="M 110 155 C 145 120, 175 105, 205 115 C 245 130, 265 180, 305 170 C 345 160, 365 215, 385 245 C 395 275, 330 315, 275 305" 
+                                  stroke="#C87D32" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round" fill="none"/>
+
+                            <!-- Точка 1: Дубов'язівка -->
+                            <g transform="translate(110, 155)"><g class="map-node active" data-id="1">
+                                <circle r="22" fill="#C87D32" class="pulse-ring" id="pulse-1"></circle>
+                                <circle r="16" fill="#C87D32" stroke="#FFFFFF" stroke-width="3"></circle>
+                                <text y="5" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">1</text>
+                                <rect x="-52" y="21" width="104" height="20" rx="6" fill="#1F3B2C"/>
+                                <text y="34" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="600">смт Дубов’язівка</text>
+                            </g></g>
+
+                            <!-- Точка 2: Сім'янівка -->
+                            <g transform="translate(205, 115)"><g class="map-node" data-id="2">
+                                <circle r="22" fill="#C87D32" class="pulse-ring hidden" id="pulse-2"></circle>
+                                <circle r="15" fill="#2A4E3B" stroke="#FFFFFF" stroke-width="3"></circle>
+                                <text y="5" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">2</text>
+                                <rect x="-42" y="-36" width="84" height="19" rx="6" fill="#FFFFFF" stroke="#D6D3D1"/>
+                                <text y="-23" text-anchor="middle" fill="#1F3B2C" font-size="10" font-weight="600">с. Сім’янівка</text>
+                            </g></g>
+
+                            <!-- Точка 3: Грузьке -->
+                            <g transform="translate(305, 170)"><g class="map-node" data-id="3">
+                                <circle r="22" fill="#C87D32" class="pulse-ring hidden" id="pulse-3"></circle>
+                                <circle r="15" fill="#2A4E3B" stroke="#FFFFFF" stroke-width="3"></circle>
+                                <text y="5" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">3</text>
+                                <rect x="-34" y="-36" width="68" height="19" rx="6" fill="#FFFFFF" stroke="#D6D3D1"/>
+                                <text y="-23" text-anchor="middle" fill="#1F3B2C" font-size="10" font-weight="600">с. Грузьке</text>
+                            </g></g>
+
+                            <!-- Точка 4: В'язове -->
+                            <g transform="translate(382, 224)"><g class="map-node" data-id="4">
+                                <circle r="24" fill="#C87D32" class="pulse-ring hidden" id="pulse-4"></circle>
+                                <circle r="16" fill="#2A4E3B" stroke="#FFFFFF" stroke-width="3"></circle>
+                                <text y="5" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">4</text>
+                                <rect x="-42" y="21" width="84" height="21" rx="6" fill="#FFFFFF" stroke="#C87D32" stroke-width="1.5"/>
+                                <text y="35" text-anchor="middle" fill="#1F3B2C" font-size="10.5" font-weight="700">с. В’язове</text>
+                            </g></g>
+
+                            <!-- Точка 5: Красне -->
+                            <g transform="translate(275, 305)"><g class="map-node" data-id="5">
+                                <circle r="22" fill="#C87D32" class="pulse-ring hidden" id="pulse-5"></circle>
+                                <circle r="15" fill="#2A4E3B" stroke="#FFFFFF" stroke-width="3"></circle>
+                                <text y="5" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">5</text>
+                                <rect x="-34" y="20" width="68" height="19" rx="6" fill="#FFFFFF" stroke="#D6D3D1"/>
+                                <text y="33" text-anchor="middle" fill="#1F3B2C" font-size="10" font-weight="600">с. Красне</text>
+                            </g></g>
+                                                    <!-- Додаткова точка 6: с. Курилівка -->
+                            <g transform="translate(170, 235)"><g class="map-node" data-id="6">
+                                <circle r="22" fill="#C87D32" class="pulse-ring hidden" id="pulse-6"></circle>
+                                <circle r="14" fill="#2A4E3B" stroke="#FFFFFF" stroke-width="3"></circle>
+                                <circle r="19" fill="none" stroke="#C87D32" stroke-width="1.5" stroke-dasharray="3 3"></circle>
+                                <text y="5" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">6</text>
+                                <rect x="-38" y="22" width="76" height="19" rx="6" fill="#FFFFFF" stroke="#D6D3D1"/>
+                                <text y="35" text-anchor="middle" fill="#1F3B2C" font-size="10" font-weight="600">с. Курилівка</text>
+                            </g></g>
+                            <!-- Додаткова точка 7: с. Шпотівка -->
+                            <g transform="translate(420, 70)"><g class="map-node" data-id="7">
+                                <circle r="22" fill="#C87D32" class="pulse-ring hidden" id="pulse-7"></circle>
+                                <circle r="14" fill="#2A4E3B" stroke="#FFFFFF" stroke-width="3"></circle>
+                                <circle r="19" fill="none" stroke="#C87D32" stroke-width="1.5" stroke-dasharray="3 3"></circle>
+                                <text y="5" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">7</text>
+                                <rect x="-38" y="22" width="76" height="19" rx="6" fill="#FFFFFF" stroke="#D6D3D1"/>
+                                <text y="35" text-anchor="middle" fill="#1F3B2C" font-size="10" font-weight="600">с. Шпотівка</text>
+                            </g></g>
+                            <!-- Додаткова точка 8: с. Тернівка -->
+                            <g transform="translate(55, 240)"><g class="map-node" data-id="8">
+                                <circle r="22" fill="#C87D32" class="pulse-ring hidden" id="pulse-8"></circle>
+                                <circle r="14" fill="#2A4E3B" stroke="#FFFFFF" stroke-width="3"></circle>
+                                <circle r="19" fill="none" stroke="#C87D32" stroke-width="1.5" stroke-dasharray="3 3"></circle>
+                                <text y="5" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">8</text>
+                                <rect x="-37" y="22" width="74" height="19" rx="6" fill="#FFFFFF" stroke="#D6D3D1"/>
+                                <text y="35" text-anchor="middle" fill="#1F3B2C" font-size="10" font-weight="600">с. Тернівка</text>
+                            </g></g>
+                                                    <!-- Додаткова точка 9: с. Чернеча Слобода -->
+                            <g transform="translate(440, 178)"><g class="map-node" data-id="9">
+                                <circle r="22" fill="#C87D32" class="pulse-ring hidden" id="pulse-9"></circle>
+                                <circle r="14" fill="#2A4E3B" stroke="#FFFFFF" stroke-width="3"></circle>
+                                <circle r="19" fill="none" stroke="#C87D32" stroke-width="1.5" stroke-dasharray="3 3"></circle>
+                                <text y="5" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">9</text>
+                                <rect x="-50" y="22" width="100" height="19" rx="6" fill="#FFFFFF" stroke="#D6D3D1"/>
+                                <text y="35" text-anchor="middle" fill="#1F3B2C" font-size="10" font-weight="600">с. Чернеча Слобода</text>
+                            </g></g>
+                            <!-- Додаткова точка 10: с. Салтикове -->
+                            <g transform="translate(300, 55)"><g class="map-node" data-id="10">
+                                <circle r="22" fill="#C87D32" class="pulse-ring hidden" id="pulse-10"></circle>
+                                <circle r="14" fill="#2A4E3B" stroke="#FFFFFF" stroke-width="3"></circle>
+                                <circle r="19" fill="none" stroke="#C87D32" stroke-width="1.5" stroke-dasharray="3 3"></circle>
+                                <text y="5" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">10</text>
+                                <rect x="-36" y="22" width="72" height="19" rx="6" fill="#FFFFFF" stroke="#D6D3D1"/>
+                                <text y="35" text-anchor="middle" fill="#1F3B2C" font-size="10" font-weight="600">с. Салтикове</text>
+                            </g></g>
+                        </svg>
+                    </div>
+                    <p class="mt-3 text-[11px] text-stone-500">Пунктирні точки 6–10 — додаткові заїзди поза основним маршрутом. Схема умовна, без масштабу.</p>
+                    <div class="mt-3 flex items-start gap-2.5 p-3 rounded-xl bg-amberOak-100/60 border border-amberOak-500/25 text-[12px] leading-relaxed text-stone-700">
+                        <i data-lucide="shield-alert" class="w-4 h-4 text-amberOak-600 shrink-0 mt-0.5"></i>
+                        <span>Перед виїздом перевірте актуальну безпекову ситуацію в регіоні (повітряні тривоги, повідомлення обласної військової адміністрації) та заздалегідь домовтеся про відвідини з місцевими старостами.</span>
+                    </div>
+                </div>
+
+                <!-- Швидкий список-перемикач зупинок -->
+                <div class="space-y-2.5" id="stops-list">
+                    <!-- Заповнюється динамічно через JS -->
+                </div>
+            </div>
+
+            <!-- Права колонка: Детальна інформація про обрану локацію -->
+            <div class="lg:col-span-6 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto rounded-3xl">
+                <div id="stop-detail-card" class="bg-white rounded-3xl border border-stone-200/90 shadow-md overflow-hidden fade-in">
+                    <!-- Вміст рендериться через JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ГАЛЕРЕЯ -->
+    <section id="gallery" class="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl mb-8">
+            <span class="text-xs font-bold uppercase tracking-wider text-amberOak-600 block mb-2">Подивіться самі</span>
+            <h2 class="font-heading font-extrabold text-2xl sm:text-4xl text-forest-900 mb-3">Галерея маршруту</h2>
+            <p class="text-stone-600 text-sm sm:text-base">Фото з усіх зупинок в одному місці. Натисніть на знімок, щоб розгорнути його на весь екран.</p>
+        </div>
+        <div id="gallery-filters" class="flex flex-wrap gap-2 mb-6" role="group" aria-label="Фільтр фото за локацією"></div>
+        <div id="gallery-grid" class="gallery-grid"></div>
+    </section>
+
+        <!-- 3. GASTRONOMY & LEISURE SECTION -->
+    <section id="gastro" class="py-16 sm:py-24 bg-forest-50 border-y border-forest-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="max-w-2xl mb-10">
+                <span class="text-xs font-bold uppercase tracking-wider text-amberOak-600 block mb-2">Смак та атмосфера</span>
+                <h2 class="font-heading font-extrabold text-2xl sm:text-4xl text-forest-900 mb-3">Гастрономія та відпочинок</h2>
+                <p class="text-stone-600 text-sm sm:text-base">
+                    Спокійний привал на березі річки Єзуч — час перепочити та підбити підсумки подорожі.
+                </p>
+            </div>
+
+            <div class="max-w-xl">
+                <div class="bg-white rounded-3xl p-6 sm:p-7 border border-stone-200/80 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-forest-100 text-forest-800 flex items-center justify-center mb-5">
+                            <i data-lucide="tent" class="w-6 h-6"></i>
+                        </div>
+                        <span class="inline-block text-xs font-semibold text-forest-800 bg-forest-100/70 px-2.5 py-1 rounded-lg mb-3">Присейм’я та р. Єзуч</span>
+                        <h3 class="font-heading font-bold text-xl text-forest-900 mb-2.5">Пікнік та «Селянський обід»</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-5">
+                            Облаштовані зелені галявини поблизу річки Єзуч та лісових масивів громади. Ідеальна локація для привалу велотуристів, риболовлі та сімейного відпочинку.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-stone-100 flex items-center justify-between text-xs text-stone-500">
+                        <span>⏱ Тривалість: ~1.5 год</span>
+                        <span class="font-semibold text-forest-800">Вільний доступ</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. INTERACTIVE TRIP PLANNER & BOOKING FORM -->
+    <section id="planner" class="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            
+            <!-- Ліва частина: Конструктор маршруту -->
+            <div class="lg:col-span-6">
+                <span class="text-xs font-bold uppercase tracking-wider text-amberOak-600 block mb-2">Персоналізація</span>
+                <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-forest-900 mb-3">Конструктор вашої подорожі</h2>
+                <p class="text-stone-600 text-sm sm:text-base mb-6">
+                    Відмітьте локації та активності, які бажаєте включити до свого маршруту, щоб розрахувати орієнтовний час.
+                </p>
+
+                <div class="bg-white rounded-3xl p-5 sm:p-6 border border-stone-200/90 shadow-sm space-y-3" id="planner-checklist">
+                    <!-- Чекбокси генеруються через JS -->
+                </div>
+
+                <!-- Підсумкова панель калькулятора -->
+                <div class="mt-5 bg-forest-900 text-white rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs text-forest-100/75 block">Обрано пунктів: <strong id="selected-count" class="text-white">5</strong></span>
+                        <div class="font-heading font-bold text-xl sm:text-2xl text-amberOak-500 mt-0.5">
+                            Орієнтовний час: <span id="total-duration">5 год 30 хв</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" id="copy-route-btn" class="px-4 py-2.5 rounded-xl border border-white/25 hover:bg-white/10 text-white text-xs sm:text-sm font-semibold transition-all">
+                            Скопіювати маршрут
+                        </button>
+                        <button type="button" id="transfer-to-form-btn" class="px-4 py-2.5 rounded-xl bg-amberOak-500 hover:bg-amberOak-600 text-white text-xs sm:text-sm font-semibold transition-all">
+                            Перенести у заявку ↓
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Права частина: Форма запису -->
+            <div id="booking" class="lg:col-span-6">
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200/90 shadow-md">
+                    <span class="text-xs font-bold uppercase tracking-wider text-forest-700 block mb-2">Зворотний зв’язок</span>
+                    <h2 class="font-heading font-extrabold text-2xl text-forest-900 mb-2">Записатись або доповнити маршрут</h2>
+                    <p class="text-stone-600 text-sm mb-6">
+                        Оскільки це чорновий варіант маршруту, ми відкриті до ідей! Замовте тестову екскурсію або запропонуйте цікаву садибу чи пам’ятку громади.
+                    </p>
+
+                    <form id="tour-form" class="space-y-4">
+                        <div class="grid grid-cols-2 gap-2.5 p-1 bg-stone-100 rounded-xl">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="requestType" value="Екскурсія" class="peer sr-only" checked>
+                                <div class="text-center py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold text-stone-600 peer-checked:bg-white peer-checked:text-forest-900 peer-checked:shadow-sm transition-all">
+                                    🧭 Замовити тур
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="requestType" value="Пропозиція локації" class="peer sr-only">
+                                <div class="text-center py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold text-stone-600 peer-checked:bg-white peer-checked:text-forest-900 peer-checked:shadow-sm transition-all">
+                                    💡 Додати локацію
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="userName" class="block text-xs font-semibold text-stone-700 mb-1.5">Ваше ім’я *</label>
+                                <input type="text" id="userName" name="name" autocomplete="name" required placeholder="Олександр" class="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-forest-700 text-sm">
+                            </div>
+                            <div>
+                                <label for="userContact" class="block text-xs font-semibold text-stone-700 mb-1.5">Телефон або Telegram *</label>
+                                <input type="text" id="userContact" required placeholder="+380 (__) ___-__-__" class="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-forest-700 text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="transportSelect" class="block text-xs font-semibold text-stone-700 mb-1.5">Бажаний формат пересування</label>
+                            <select id="transportSelect" class="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-forest-700 text-sm bg-white">
+                                <option value="Автомобільний">🚗 Власний автомобіль / трансфер</option>
+                                <option value="Велосипедний">🚲 Велосипедний маршрут</option>
+                                <option value="Пішохідний">🥾 Пішохідна прогулянка (окремі локації)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="userMessage" class="block text-xs font-semibold text-stone-700 mb-1.5">Обраний план або ваша пропозиція</label>
+                            <textarea id="userMessage" rows="3" placeholder="Напишіть бажану дату, кількість людей або розкажіть про цікаве місце в громаді..." class="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-forest-700 text-sm"></textarea>
+                        </div>
+
+                        <button type="submit" id="submit-btn" class="w-full py-3.5 disabled:opacity-60 disabled:cursor-wait px-6 rounded-xl bg-forest-800 hover:bg-forest-700 text-white font-heading font-bold text-sm sm:text-base transition-all shadow-md flex items-center justify-center gap-2">
+                            <span>Надіслати заявку</span>
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+                    </form>
+
+                    <div id="form-success-msg" role="status" class="hidden mt-4 p-4 rounded-2xl bg-forest-50 border border-forest-700/30 text-forest-900 text-sm fade-in">
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-forest-700 shrink-0 mt-0.5"></i>
+                            <div>
+                                <p class="font-bold">Дякуємо за інтерес до маршруту!</p>
+                                <p class="text-xs text-stone-600 mt-1" id="success-details"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="bg-forest-900 text-forest-100/80 pt-12 pb-8 border-t border-forest-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 grid gap-10 sm:grid-cols-3 text-sm">
+            <div>
+                <div class="flex items-center gap-2.5 mb-3">
+                    <i data-lucide="trees" class="w-5 h-5 text-amberOak-500"></i>
+                    <span class="font-heading font-bold text-white">Дубов’язівська селищна громада</span>
+                </div>
+                <p class="text-forest-100/65 leading-relaxed">Путівник громадою: козацька історія, сільські мотиви, природа та смаки Сумщини.</p>
+            </div>
+            <div>
+                <h4 class="font-heading font-bold text-white text-sm mb-3">Розділи сайту</h4>
+                <ul class="space-y-2">
+                    <li><a href="#route" class="hover:text-white transition-colors">Маршрут і мапа</a></li>
+                    <li><a href="#gallery" class="hover:text-white transition-colors">Галерея</a></li>
+                    <li><a href="#gastro" class="hover:text-white transition-colors">Гастрономія</a></li>
+                    <li><a href="#planner" class="hover:text-white transition-colors">Конструктор туру</a></li>
+                    <li><a href="#booking" class="hover:text-white transition-colors">Заявка на екскурсію</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-heading font-bold text-white text-sm mb-3">Про матеріали</h4>
+                <p class="text-forest-100/65 leading-relaxed">Історичні довідки підготовлено за відкритими джерелами (Вікіпедія, сайти громади та Конотопського району). Перед поїздкою уточнюйте актуальну інформацію та безпекову ситуацію.</p>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 mt-10 pt-6 border-t border-forest-800 text-xs text-forest-100/55 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <span>Чорновий проєкт туристичного путівника • Сумська область, Конотопський район</span>
+            <a href="#" class="hover:text-white transition-colors">Нагору ↑</a>
+        </div>
+    </footer>
+
+    <!-- ВИЇЗНА МЕНЮШКА / МОДАЛЬНА ПАНЕЛЬ ЛОКАЦІЇ З ФОТОГАЛЕРЕЄЮ ТА ОПИСОМ -->
+    <div id="location-drawer" class="fixed inset-0 z-50 hidden" aria-modal="true" role="dialog" aria-label="Інформація про локацію">
+        <!-- Затемнення фону -->
+        <div id="drawer-backdrop" onclick="closeLocationMenu()" class="drawer-backdrop fixed inset-0 bg-forest-900/70 backdrop-blur-sm opacity-0"></div>
+
+        <!-- Виїзна панель праворуч -->
+        <div id="drawer-panel" class="drawer-panel fixed inset-y-0 right-0 w-full max-w-2xl bg-cream shadow-2xl border-l border-stone-200 flex flex-col translate-x-full">
+            
+            <!-- Верхня шапка менюшки -->
+            <div class="px-5 sm:px-7 py-4 bg-white border-b border-stone-200 flex items-center justify-between gap-3 shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <span id="drawer-stop-badge" class="px-2.5 py-1 rounded-lg bg-amberOak-500 text-white font-heading font-bold text-xs">Зупинка #1</span>
+                    <span id="drawer-coords" class="text-xs text-stone-500 font-medium hidden sm:inline"></span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="navigateDrawer(-1)" class="p-2 rounded-xl border border-stone-200 hover:bg-stone-100 text-stone-700 transition-colors" title="Попередня локація">
+                        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                    </button>
+                    <button type="button" onclick="navigateDrawer(1)" class="p-2 rounded-xl border border-stone-200 hover:bg-stone-100 text-stone-700 transition-colors" title="Наступна локація">
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                    <button type="button" id="drawer-close-btn" aria-label="Закрити галерею" onclick="closeLocationMenu()" class="p-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 transition-colors ml-1" title="Закрити галерею">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Прокручуваний контент менюшки -->
+            <div id="drawer-content" class="flex-1 overflow-y-auto p-5 sm:p-7 space-y-7">
+                <!-- Заповнюється динамічно через JS -->
+            </div>
+
+            <!-- Нижня панель швидких дій -->
+            <div class="px-5 sm:px-7 py-4 bg-white border-t border-stone-200 flex flex-wrap items-center justify-between gap-3 shrink-0">
+                <div class="text-xs text-stone-500">
+                    <span class="block font-semibold text-forest-900" id="drawer-footer-title">смт Дубов’язівка</span>
+                    <span id="drawer-footer-time">Тривалість огляду: ~1 год</span>
+                </div>
+                <button type="button" id="drawer-add-route-btn" class="px-5 py-2.5 rounded-xl bg-forest-800 hover:bg-forest-700 text-white font-heading font-bold text-xs sm:text-sm transition-all flex items-center gap-2 shadow-sm">
+                    <i data-lucide="plus-circle" class="w-4 h-4 text-amberOak-500"></i>
+                    <span>Додати до мого маршруту</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] max-w-[90vw] px-4 py-2.5 rounded-xl bg-forest-900 text-white text-sm font-medium shadow-xl border border-forest-700 opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+    <div id="scroll-progress" aria-hidden="true"></div>
+
+    <button type="button" id="to-top" aria-label="Нагору" class="fixed bottom-5 right-5 z-40 p-3 rounded-full bg-forest-800 hover:bg-forest-700 text-white shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
+        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+
+    <div id="lightbox" class="hidden fixed inset-0 z-[70] bg-black/90 flex flex-col items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Перегляд фото">
+        <button type="button" id="lb-close" aria-label="Закрити" class="absolute top-4 right-4 p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors"><i data-lucide="x" class="w-6 h-6"></i></button>
+        <button type="button" id="lb-prev" aria-label="Попереднє фото" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"><i data-lucide="chevron-left" class="w-6 h-6"></i></button>
+        <button type="button" id="lb-next" aria-label="Наступне фото" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"><i data-lucide="chevron-right" class="w-6 h-6"></i></button>
+        <figure class="max-w-5xl w-full flex flex-col items-center px-12 sm:px-16">
+            <img id="lb-img" src="" alt="" referrerpolicy="no-referrer" class="max-h-[72vh] w-auto max-w-full rounded-xl object-contain">
+            <figcaption class="mt-4 text-center text-white max-w-2xl">
+                <span id="lb-stop" class="block text-xs font-semibold uppercase tracking-wider text-amberOak-500 mb-1"></span>
+                <span id="lb-cap" class="text-sm sm:text-base"></span>
+                <span id="lb-count" class="block text-xs text-white/60 mt-2"></span>
+            </figcaption>
+        </figure>
+    </div>
+
+    <!-- JAVASCRIPT ЛОГІКА -->
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
