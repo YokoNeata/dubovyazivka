@@ -136,3 +136,92 @@ h1, h2, h3 { text-wrap: balance; }
 /* Список зупинок: легкий підйом при наведенні */
 #stops-list button { transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
 #stops-list button:hover { transform: translateY(-1px); }
+
+/* ---------- Паспорт мандрівника ---------- */
+.stamp {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1.1rem 0.5rem 0.9rem;
+    border-radius: 1rem;
+    background: #fff;
+    border: 1px solid #E7E5E4;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.stamp:hover { transform: translateY(-2px); border-color: #C87D32; }
+.stamp-ring {
+    position: relative;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 9999px;
+    border: 3px dashed #D6D3D1;
+    color: #A8A29E;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.5rem;
+    transition: all 0.3s ease;
+}
+.stamp.visited { border-color: #E9C9A3; box-shadow: 0 4px 14px rgba(200, 125, 50, 0.12); }
+.stamp.visited .stamp-ring {
+    border-style: solid;
+    border-color: #C87D32;
+    color: #C87D32;
+    background: #FDF3E7;
+    transform: rotate(var(--tilt, -6deg));
+}
+.stamp.visited .stamp-ring::after {
+    content: "✓";
+    position: absolute;
+    right: -6px;
+    bottom: -6px;
+    width: 1.4rem;
+    height: 1.4rem;
+    border-radius: 9999px;
+    background: #2A4E3B;
+    color: #fff;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #fff;
+    transform: rotate(calc(var(--tilt, -6deg) * -1));
+}
+.stamp .stamp-name { font-size: 0.8rem; font-weight: 700; color: #1F3B2C; line-height: 1.25; }
+.stamp .stamp-state { font-size: 0.7rem; color: #78716C; }
+.stamp.visited .stamp-state { color: #B4651F; font-weight: 600; }
+.stamp .stamp-extra { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.04em; color: #B4651F; }
+.map-node.visited circle:nth-of-type(2) { stroke: #C87D32; }
+
+/* ---------- Друк маршруту ---------- */
+#print-sheet { display: none; }
+@media print {
+    @page { margin: 15mm; }
+    body > *:not(#print-sheet) { display: none !important; }
+    body { background: #fff !important; }
+    #print-sheet {
+        display: block;
+        color: #000;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 11.5pt;
+        line-height: 1.45;
+    }
+    #print-sheet h1 { font-size: 20pt; margin: 0 0 4pt; }
+    #print-sheet .ps-meta { margin: 0 0 14pt; color: #444; }
+    #print-sheet ol { margin: 0; padding-left: 18pt; }
+    #print-sheet li { margin-bottom: 11pt; break-inside: avoid; }
+    #print-sheet .ps-title { font-weight: 700; font-size: 12.5pt; }
+    #print-sheet .ps-title span { font-weight: 400; color: #555; font-size: 10.5pt; margin-left: 6pt; }
+    #print-sheet li p { margin: 2pt 0 0; }
+    #print-sheet .ps-note { margin-top: 14pt; padding: 8pt 10pt; border: 1px solid #999; border-radius: 4pt; font-size: 10.5pt; }
+    #print-sheet .ps-foot { margin-top: 14pt; color: #666; font-size: 9.5pt; }
+}
+
+/* Анімація лінії маршруту: пунктир «тече» у напрямку руху */
+.route-flow { animation: routeFlow 1.6s linear infinite; }
+@keyframes routeFlow { to { stroke-dashoffset: -32; } }
+.route-spurs path { transition: opacity 0.3s; }

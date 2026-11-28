@@ -36,6 +36,14 @@ routeStops.forEach(st => {
     });
 });
 
+// ---------- Паспорт мандрівника (позначки зберігаються в браузері) ----------
+const PASSPORT_KEY = 'dbv-passport-v1';
+const visitedStops = new Set();
+try {
+    const raw = localStorage.getItem(PASSPORT_KEY);
+    if (raw) JSON.parse(raw).forEach(id => { if (routeStops.some(s => s.id === id)) visitedStops.add(id); });
+} catch (err) { /* сховище недоступне — паспорт працюватиме до перезавантаження */ }
+
 let activeStopId = 1;
 let currentFilter = 'all';
 let drawerStopId = 1;
@@ -55,6 +63,8 @@ document.addEventListener('DOMContentLoaded', () => {
     renderGallery();
     setupLightbox();
     setupPageExtras();
+    renderPassport();
+    setupPassport();
     lucide.createIcons();
 
     document.addEventListener('keydown', (e) => {
@@ -217,7 +227,7 @@ function setupPageExtras() {
             links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + en.target.id));
         });
     }, { rootMargin: '-40% 0px -55% 0px' });
-    ['route', 'gallery', 'gastro', 'planner'].forEach(id => {
+    ['route', 'passport', 'gallery', 'gastro', 'planner'].forEach(id => {
         const sec = document.getElementById(id);
         if (sec) spy.observe(sec);
     });
@@ -231,6 +241,112 @@ function setupPageExtras() {
     }, { threshold: 0.08 });
     document.querySelectorAll('section[id] > *').forEach(el => { el.classList.add('reveal'); reveal.observe(el); });
 }
+
+function savePassport() {
+    try { localStorage.setItem(PASSPORT_KEY, JSON.stringify(Array.from(visitedStops))); } catch (err) { /* ігноруємо */ }
+}
+
+function toggleVisited(id) {
+    const stop = routeStops.find(s => s.id === id);
+    if (!stop) return;
+    if (visitedStops.has(id)) {
+        visitedStops.delete(id);
+    } else {
+        visitedStops.add(id);
+        const total = routeStops.length;
+        const mainLeft = routeStops.filter(s => !s.optional && !visitedStops.has(s.id)).length;
+        if (visitedStops.size === total) showToast('Вітаємо! Усі штампи зібрано 🎉');
+        else if (!stop.optional && mainLeft === 0) showToast('Основний маршрут пройдено! 🎉');
+        else showToast(`Штамп «${stop.name}» отримано`);
+    }
+    savePassport();
+    renderPassport();
+    renderStopsList();
+}
+
+function getPassportRank(n, total) {
+    if (n === 0) return 'Мандрівник-початківець';
+    if (n === total) return 'Хранитель стежок';
+    if (n >= 5) return 'Дослідник громади';
+    if (n >= 3) return 'Подорожній';
+    return 'Перші кроки';
+}
+
+function renderPassport() {
+    const total = routeStops.length;
+    const n = visitedStops.size;
+    const set = (id, fn) => { const el = document.getElementById(id); if (el) fn(el); };
+
+    set('passport-count', el => { el.textContent = `${n} з ${total}`; });
+    set('passport-rank', el => { el.textContent = getPassportRank(n, total); });
+    set('passport-fill', el => { el.style.width = `${Math.round(n / total * 100)}%`; });
+    set('passport-bar', el => { el.setAttribute('aria-valuemax', String(total)); el.setAttribute('aria-valuenow', String(n)); });
+    set('passport-msg', el => {
+        const nextMain = routeStops.find(s => !s.optional && !visitedStops.has(s.id));
+        const extrasLeft = routeStops.filter(s => s.optional && !visitedStops.has(s.id)).length;
+        if (n === 0) el.textContent = 'Поки що порожньо. Оберіть зупинку на карті, вирушайте в дорогу й збирайте штампи!';
+        else if (n === total) el.textContent = 'Усі локації відвідано — ви справжній знавець громади!';
+        else if (nextMain) el.textContent = `Далі за маршрутом: ${nextMain.name}.`;
+        else el.textContent = `Основний маршрут пройдено! Залишилось додаткових заїздів: ${extrasLeft}.`;
+    });
+    set('passport-stamps', el => {
+        el.innerHTML = routeStops.map(s => {
+            const v = visitedStops.has(s.id);
+            const tilt = s.id % 2 ? -7 : 6;
+            return `
+                <button type="button" class="stamp ${v ? 'visited' : ''}" data-id="${s.id}" style="--tilt:${tilt}deg" aria-label="${esc(s.name)}: ${v ? 'відвідано' : 'ще не відвідано'}">
+                    <span class="stamp-ring">${s.id}</span>
+                    <span class="stamp-name">${esc(s.name)}</span>
+                    <span class="stamp-state">${v ? 'Відвідано' : 'Ще не був'}</span>
+                    ${s.optional ? '<span class="stamp-extra">додатково</span>' : ''}
+                </button>`;
+        }).join('');
+    });
+    document.querySelectorAll('.map-node').forEach(node => {
+        node.classList.toggle('visited', visitedStops.has(parseInt(node.getAttribute('data-id'))));
+    });
+}
+
+function setupPassport() {
+    document.getElementById('passport-stamps').addEventListener('click', (e) => {
+        const b = e.target.closest('.stamp');
+        if (b) { const id = parseInt(b.getAttribute('data-id')); selectStop(id); openLocationMenu(id); }
+    });
+    document.getElementById('passport-reset').addEventListener('click', () => {
+        if (!visitedStops.size) return;
+        if (!confirm('Скинути всі позначки в паспорті?')) return;
+        visitedStops.clear();
+        savePassport();
+        renderPassport();
+        renderStopsList();
+        showToast('Паспорт очищено');
+    });
+}
+
+// ---------- Друк маршруту ----------
+function printRoute() {
+    const checked = Array.from(document.querySelectorAll('.planner-checkbox:checked'));
+    if (!checked.length) { showToast('Спочатку оберіть хоча б один пункт'); return; }
+    const duration = document.getElementById('total-duration').textContent;
+    const items = checked.map(cb => {
+        const m = cb.value.match(/^(\d+)\.\s/);
+        return { label: cb.value, mins: cb.getAttribute('data-mins'), stop: m ? routeStops.find(s => s.id === parseInt(m[1])) : null };
+    });
+    document.getElementById('print-sheet').innerHTML = `
+        <h1>Мій маршрут «Стежками дубів та в’язів»</h1>
+        <p class="ps-meta">Орієнтовний час: ${esc(duration)} (разом із переїздами) • Пунктів: ${items.length}</p>
+        <ol>${items.map(it => `
+            <li>
+                <div class="ps-title">${esc(it.label)}<span>≈ ${esc(it.mins)} хв</span></div>
+                ${it.stop ? `<p>${esc(it.stop.subtitle)}</p><p><b>Як дістатися:</b> ${esc(it.stop.howToGet)}</p><p><b>Порада:</b> ${esc(it.stop.tip)}</p>` : ''}
+            </li>`).join('')}
+        </ol>
+        <div class="ps-note">Перед виїздом перевірте актуальну безпекову ситуацію в регіоні (повітряні тривоги, повідомлення обласної військової адміністрації) та заздалегідь домовтеся про відвідини з місцевими старостами.</div>
+        <p class="ps-foot">Дубов’язівська селищна громада • Матеріали підготовлено за відкритими джерелами • ${new Date().toLocaleDateString('uk-UA')}</p>`;
+    window.print();
+}
+
+document.getElementById('print-route-btn').addEventListener('click', printRoute);
 
 function showToast(msg) {
     const t = document.getElementById('toast');
@@ -293,7 +409,7 @@ function renderStopsList() {
                     isActive ? 'bg-amberOak-500 text-white' : 'bg-forest-50 text-forest-800'
                 }">${stop.id}</span>
                 <div>
-                    <div class="font-heading font-bold text-sm sm:text-base">${stop.name}${stop.optional ? `<span class="ml-2 align-middle px-1.5 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wide ${isActive ? 'bg-amberOak-500 text-white' : 'bg-amberOak-100 text-amberOak-600'}">додатково</span>` : ''}</div>
+                    <div class="font-heading font-bold text-sm sm:text-base">${stop.name}${stop.optional ? `<span class="ml-2 align-middle px-1.5 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wide ${isActive ? 'bg-amberOak-500 text-white' : 'bg-amberOak-100 text-amberOak-600'}">додатково</span>` : ''}${visitedStops.has(stop.id) ? '<span class="ml-1.5" title="Відвідано" aria-label="Відвідано">✓</span>' : ''}</div>
                     <div class="text-xs ${isActive ? 'text-forest-100/80' : 'text-stone-500'}">${stop.subtitle}</div>
                 </div>
             </div>
@@ -562,6 +678,17 @@ function renderDrawerContent(stop) {
         syncAddBtn();
         showToast(cb.checked ? `«${stop.name}» додано до вашого маршруту` : `«${stop.name}» прибрано з маршруту`);
     };
+
+    const visBtn = document.getElementById('drawer-visited-btn');
+    const syncVisBtn = () => {
+        const v = visitedStops.has(stop.id);
+        visBtn.querySelector('span').textContent = v ? 'Відвідано — скасувати' : 'Я тут був';
+        visBtn.classList.toggle('bg-forest-800', v);
+        visBtn.classList.toggle('text-white', v);
+        visBtn.classList.toggle('text-forest-800', !v);
+    };
+    syncVisBtn();
+    visBtn.onclick = () => { toggleVisited(stop.id); syncVisBtn(); };
 
     const galleryThumbsHTML = stop.gallery.map((img, idx) => `
         <button type="button" onclick="setDrawerPhoto(${idx})" class="drawer-thumb relative h-16 sm:h-20 rounded-xl overflow-hidden bg-forest-900 border border-stone-200 ${idx === 0 ? 'ring-2 ring-amberOak-500 opacity-100' : 'opacity-65 hover:opacity-100'} transition-all">
